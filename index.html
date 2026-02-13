@@ -77,12 +77,35 @@ function nextQuestion() {
     step++;
     const card = document.getElementById("card");
 
-    if (step < 5) {
+    if (step === 1) {
         card.innerHTML = `
-            <h2>${questions[step-1]}</h2>
-            <button class="nextBtn" onclick="nextQuestion()">Obviously Babu 💕</button>
+            <h2>${questions[0]}</h2>
+            <button class="nextBtn" onclick="nextQuestion()">Babu obviously 😌</button>
         `;
-    } else {
+    }
+
+    else if (step === 2) {
+        card.innerHTML = `
+            <h2>${questions[1]}</h2>
+            <button class="nextBtn" onclick="nextQuestion()">Babu forever 😏</button>
+        `;
+    }
+
+    else if (step === 3) {
+        card.innerHTML = `
+            <h2>${questions[2]}</h2>
+            <button class="nextBtn" onclick="nextQuestion()">Vinnu obviously 💪</button>
+        `;
+    }
+
+    else if (step === 4) {
+        card.innerHTML = `
+            <h2>${questions[3]}</h2>
+            <button class="nextBtn" onclick="nextQuestion()">Stuck happily with Babu 😎</button>
+        `;
+    }
+
+    else {
         card.innerHTML = `
             <h2>${questions[4]}</h2>
             <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
@@ -99,6 +122,7 @@ function nextQuestion() {
         });
     }
 }
+            
 
 function sayYes() {
     document.body.innerHTML = `
