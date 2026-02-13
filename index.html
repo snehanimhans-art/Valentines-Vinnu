@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Vinnu 💖</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ff9a9e, #fecfef);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 320px;
+        position: relative;
+    }
+
+    h2 {
+        color: #ff4d6d;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 20px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .nextBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #ccc;
+        position: absolute;
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h2 id="question">Hi Vinnu 💕 Ready for a quick test?</h2>
+    <button class="nextBtn" onclick="nextQuestion()">Start 😌</button>
+</div>
+
+<script>
+let step = 0;
+
+const questions = [
+    "Question 1: Who loves you the most in this universe? 😌",
+    "Question 2: Who is your forever headache + forever peace? 😏",
+    "Question 3: Who is the luckiest man alive? 💖",
+    "Question 4: Who are you stuck with for life, Vinnu? 😎",
+    "Final Question: Will you be my Valentine, Vinnu? ❤️"
+];
+
+function nextQuestion() {
+    step++;
+    const card = document.getElementById("card");
+
+    if (step < 5) {
+        card.innerHTML = `
+            <h2>${questions[step-1]}</h2>
+            <button class="nextBtn" onclick="nextQuestion()">Obviously Babu 💕</button>
+        `;
+    } else {
+        card.innerHTML = `
+            <h2>${questions[4]}</h2>
+            <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+            <button id="noBtn">No 😢</button>
+        `;
+
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", function() {
+            const x = Math.random() * 250;
+            const y = Math.random() * 200;
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+    }
+}
+
+function sayYes() {
+    document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#ffccd5;font-family:Arial;text-align:center;">
+            <h1 style="color:#b3003b;">Yayyy 🥹💕<br>Babu loves you the most, Vinnu!<br>Happy Valentine's Day ❤️</h1>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
